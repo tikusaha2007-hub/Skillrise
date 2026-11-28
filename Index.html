@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SkillRise - Digital Skills Academy</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: #111827;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #60a5fa;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: auto;
+}
+
+.hero button {
+    margin-top: 25px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 8px;
+    background: white;
+    color: #1d4ed8;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* SEARCH */
+
+.search-area {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.search-area input {
+    width: 90%;
+    max-width: 600px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 15px 30px;
+}
+
+.categories button {
+    padding: 10px 18px;
+    border: 1px solid #2563eb;
+    border-radius: 25px;
+    background: white;
+    color: #2563eb;
+    cursor: pointer;
+}
+
+.categories button:hover {
+    background: #2563eb;
+    color: white;
+}
+
+/* COURSES */
+
+.section {
+    padding: 35px 7%;
+}
+
+.section h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.course-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+
+.course-card {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 20px #00000008;
+    transition: 0.3s;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+}
+
+.course-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.course-card h3 {
+    margin-bottom: 12px;
+}
+
+.course-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.course-card button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* PROGRESS */
+
+.progress-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #22c55e;
+    transition: 0.4s;
+}
+
+/* EARNING */
+
+.earning {
+    background: #111827;
+    color: white;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.earning h2 {
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.earning p {
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.8;
+    color: #cbd5e1;
+}
+
+/* LESSON MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000000aa;
+    padding: 20px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    max-width: 750px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.close-btn {
+    float: right;
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.lesson-text {
+    line-height: 1.8;
+    margin-top: 25px;
+}
+
+.lesson-text h3 {
+    margin: 20px 0 10px;
+    color: #2563eb;
+}
+
+.lesson-text ul {
+    padding-left: 25px;
+}
+
+.complete-btn {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    background: #0b1120;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .navbar {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .navbar a {
+        margin: 8px;
+    }
+
+    .section h2 {
+        font-size: 25px;
+    }
+
+}
+
+  .profile-circle {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 0 auto 25px;
+  }
+  .profile-photo {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 25px;
+}
+
+.profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid white;
+    box-shadow: 0 5px 20px #00000020;
+}
+  .course-card a {
+    text-decoration: none;
+}
+
+.course-card h3,
+.course-card p {
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <div class="logo">SkillRise 🚀</div>
+
+    <div>
+        <a href="#home">Home</a>
+<a href="#skills">Skills</a>
+<a href="#about">About Me</a>
+<a href="#contact">Contact</a>
+<a href="#earning">Earning</a>
+    </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <h1>Learn Digital Skills.<br>Build Your Future.</h1>
+
+    <p>
+        Discover powerful digital skills, learn step by step,
+        create real projects and explore opportunities
+        to build your career online.
+    </p>
+
+    <button onclick="scrollToSkills()">
+        Explore Skills
+    </button>
+
+</section>
+
+<!-- SEARCH -->
+
+<div class="search-area">
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search digital skills..."
+        oninput="searchSkills()"
+    >
+
+</div>
+
+<!-- CATEGORIES -->
+
+<div class="categories">
+
+    <button onclick="filterSkills('All')">All Skills</button>
+
+    <button onclick="filterSkills('Technology')">Technology</button>
+
+    <button onclick="filterSkills('Design')">Design</button>
+
+    <button onclick="filterSkills('Marketing')">Marketing</button>
+
+    <button onclick="filterSkills('Business')">Business</button>
+
+    <button onclick="filterSkills('Office')">Office</button>
+
+</div>
+
+<!-- SKILLS -->
+
+<section class="section" id="skills">
+
+    <h2>Explore Digital Skills</h2>
+
+    <div class="course-container" id="courseContainer">
+
+    </div>
+
+</section>
+
+<!-- PROGRESS -->
+
+<section class="section">
+
+    <h2>Your Learning Progress</h2>
+
+    <div class="progress-box">
+
+        <p id="progressText">
+            Completed lessons: 0
+        </p>
+
+        <div class="progress-bar">
+
+            <div class="progress-fill" id="progressFill">
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- EARNING -->
+
+<section class="earning" id="earning">
+
+    <h2>Learn Skills. Explore Opportunities.</h2>
+
+    <p>
+        Build your knowledge in web development,
+        graphic design, digital marketing and other
+        valuable skills.
+
+        Create projects, develop your portfolio and
+        explore freelance work, internships and
+        career opportunities.
+
+        Learning a skill does not guarantee income.
+        Your results depend on your knowledge,
+        practice, experience and opportunities.
+    </p>
+
+</section>
+
+<!-- LESSON MODAL -->
+
+<div class="modal" id="lessonModal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeLesson()">
+            Close ✕
+        </button>
+
+        <h2 id="lessonTitle"></h2>
+
+        <div class="lesson-text" id="lessonContent">
+        </div>
+
+        <button
+            class="complete-btn"
+            id="completeBtn"
+            onclick="completeLesson()"
+        >
+            Mark as Completed ✓
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <p>© 2026 SkillRise Digital Skills Academy</p>
+
+    <p>Learn Today. Grow Tomorrow.</p>
+
+</footer>
+
+<script>
+
+/* SKILL DATA */
+
+const skills = [
+
+{
+    name: "Web Development",
+    icon: "💻",
+    category: "Technology",
+    description: "Learn to create websites using HTML, CSS and JavaScript.",
+    topics: [
+        ["Introduction to Web Development",
+        "Web development means creating websites and web applications. A website contains pages, content, images and interactive features."],
+
+        ["HTML Basics",
+        "HTML stands for HyperText Markup Language. It creates the structure of a webpage using headings, paragraphs, links and images."],
+
+        ["CSS Basics",
+        "CSS stands for Cascading Style Sheets. It controls colors, fonts, spacing, layouts and the overall appearance of a website."],
+
+        ["JavaScript",
+        "JavaScript adds interactive features to websites. It can respond to button clicks, validate forms and update webpage content."],
+
+        ["Responsive Design",
+        "Responsive design makes a website work properly on mobile phones, tablets and computers."]
+    ]
+},
+
+{
+    name: "Graphic Design",
+    icon: "🎨",
+    category: "Design",
+    description: "Learn visual design, posters, branding and creative graphics.",
+    topics: [
+        ["Introduction to Graphic Design",
+        "Graphic design communicates ideas through images, text, colors and visual layouts."],
+
+        ["Color Theory",
+        "Color theory explains how colors work together. Designers use color combinations to create attractive and readable designs."],
+
+        ["Typography",
+        "Typography is the art of arranging text. Font style, size, spacing and readability are important."],
+
+        ["Layout Design",
+        "Layout design organizes text, images and other elements in a balanced and clear composition."],
+
+        ["Branding",
+        "Branding creates a recognizable identity using logos, colors, typography and visual style."]
+    ]
+},
+
+{
+    name: "Digital Marketing",
+    icon: "📱",
+    category: "Marketing",
+    description: "Learn online promotion, social media and marketing basics.",
+    topics: [
+        ["Introduction to Digital Marketing",
+        "Digital marketing promotes products or services through online channels such as websites, search engines and social media."],
+
+        ["Social Media Marketing",
+        "Social media marketing uses platforms such as Instagram and Facebook to connect with audiences and promote content."],
+
+        ["SEO",
+        "SEO means Search Engine Optimization. It improves website visibility in search engine results."],
+
+        ["Content Marketing",
+        "Content marketing creates useful articles, videos and posts to attract and help an audience."],
+
+        ["Email Marketing",
+        "Email marketing sends useful updates and promotional messages to people who have agreed to receive them."]
+    ]
+},
+
+{
+    name: "Programming",
+    icon: "👨‍💻",
+    category: "Technology",
+    description: "Understand coding and programming languages.",
+    topics: [
+        ["Introduction to Programming",
+        "Programming means writing instructions that a computer can execute."],
+
+        ["C Programming",
+        "C is a general-purpose programming language used to learn variables, conditions, loops and functions."],
+
+        ["C++",
+        "C++ supports procedural and object-oriented programming. It is used in software, games and many applications."],
+
+        ["Python",
+        "Python is a beginner-friendly programming language used in automation, data science, AI and web development."],
+
+        ["Problem Solving",
+        "Problem solving means understanding a problem and creating a logical sequence of steps to solve it."]
+    ]
+},
+
+{
+    name: "Video Editing",
+    icon: "🎬",
+    category: "Design",
+    description: "Learn video editing, transitions and storytelling.",
+    topics: [
+        ["Introduction to Video Editing",
+        "Video editing combines clips, audio, images and text into a complete video."],
+
+        ["Timeline Editing",
+        "A timeline arranges video and audio clips in the order they appear."],
+
+        ["Transitions",
+        "Transitions create visual changes between clips, such as fades and dissolves."],
+
+        ["Audio Editing",
+        "Audio editing adjusts music, voice, volume and sound quality."],
+
+        ["Exporting Videos",
+        "Exporting converts your edited project into a playable video file."]
+    ]
+},
+
+{
+    name: "MS Office",
+    icon: "📊",
+    category: "Office",
+    description: "Learn Word, Excel and PowerPoint for office work.",
+    topics: [
+        ["Microsoft Word",
+        "Word is used to create documents, letters, reports and resumes."],
+
+        ["Microsoft Excel",
+        "Excel organizes data in rows and columns. It supports formulas, charts and calculations."],
+
+        ["PowerPoint",
+        "PowerPoint creates presentations using slides, text, images and diagrams."],
+
+        ["Excel Formulas",
+        "Formulas perform calculations. For example, =SUM(A1:A5) adds values from A1 to A5."],
+
+        ["Office Productivity",
+        "Office productivity includes creating documents, managing files and organizing information efficiently."]
+    ]
+},
+
+{
+    name: "Freelancing",
+    icon: "🌐",
+    category: "Business",
+    description: "Learn how independent digital work operates.",
+    topics: [
+        ["What is Freelancing?",
+        "Freelancing means working independently for clients instead of being a permanent employee."],
+
+        ["Finding Clients",
+        "Freelancers find clients through portfolios, professional networks and legitimate freelance platforms."],
+
+        ["Creating a Portfolio",
+        "A portfolio shows examples of your work and helps clients understand your skills."],
+
+        ["Client Communication",
+        "Good communication includes understanding requirements, setting expectations and giving progress updates."],
+
+        ["Pricing Your Work",
+        "Pricing depends on skill, project complexity, time, experience and client requirements."]
+    ]
+},
+
+{
+    name: "AI Skills",
+    icon: "🤖",
+    category: "Technology",
+    description: "Learn artificial intelligence and practical AI tools.",
+    topics: [
+        ["Introduction to AI",
+        "Artificial Intelligence enables computer systems to perform tasks such as recognizing patterns and generating content."],
+
+        ["Machine Learning",
+        "Machine learning allows systems to learn patterns from data and make predictions."],
+
+        ["AI Tools",
+        "AI tools can help with writing, research, coding, design and productivity."],
+
+        ["Prompt Writing",
+        "A prompt is an instruction given to an AI system. Clear prompts include context, task and expected output."],
+
+        ["Responsible AI",
+        "Responsible AI involves checking accuracy, protecting privacy and using AI ethically."]
+    ]
+},
+
+{
+    name: "Communication Skills",
+    icon: "🗣️",
+    category: "Business",
+    description: "Improve speaking, writing and professional communication.",
+    topics: [
+        ["Communication Basics",
+        "Communication is the process of sharing information, ideas and feelings."],
+
+        ["English Communication",
+        "English communication includes listening, speaking, reading and writing clearly."],
+
+        ["Public Speaking",
+        "Public speaking means presenting information to an audience in a clear and organized way."],
+
+        ["Professional Writing",
+        "Professional writing uses clear, respectful and organized language."],
+
+        ["Interview Skills",
+        "Interview skills include preparation, clear answers, active listening and professional behavior."]
+    ]
+}
+
+];
+
+
+/* DISPLAY SKILLS */
+
+let currentSkill = null;
+let currentTopic = 0;
+
+let completed = JSON.parse(
+    localStorage.getItem("skillriseCompleted") || "[]"
+);
+
+function displaySkills(list) {
+
+    const container =
+        document.getElementById("courseContainer");
+
+    container.innerHTML = "";
+
+    list.forEach(skill => {
+
+        const card = document.createElement("div");
+
+        card.className = "course-card";
+
+        card.innerHTML = `
+            <div class="course-icon">${skill.icon}</div>
+
+            <h3>${skill.name}</h3>
+
+            <p>${skill.description}</p>
+
+            <p><b>${skill.topics.length} Topics</b></p>
+
+            <button>Start Learning</button>
+        `;
+
+        card.querySelector("button").onclick = () => {
+            openLesson(skill);
+        };
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* SEARCH */
+
+function searchSkills() {
+
+    const value =
+        document.getElementById("search")
+        .value.toLowerCase();
+
+    const filtered = skills.filter(skill =>
+        skill.name.toLowerCase().includes(value) ||
+        skill.description.toLowerCase().includes(value) ||
+        skill.category.toLowerCase().includes(value)
+    );
+
+    displaySkills(filtered);
+
+}
+
+
+/* CATEGORY FILTER */
+
+function filterSkills(category) {
+
+    document.getElementById("search").value = "";
+
+    if (category === "All") {
+        displaySkills(skills);
+        return;
+    }
+
+    const filtered = skills.filter(skill =>
+        skill.category === category
+    );
+
+    displaySkills(filtered);
+
+}
+
+
+/* OPEN LESSON */
+
+function openLesson(skill) {
+
+    currentSkill = skill;
+    currentTopic = 0;
+
+    document.getElementById("lessonModal")
+        .style.display = "block";
+
+    showTopic();
+
+}
+
+
+/* SHOW TOPIC */
+
+function showTopic() {
+
+    const topic =
+        currentSkill.topics[currentTopic];
+
+    document.getElementById("lessonTitle")
+        .innerText = currentSkill.name;
+
+    document.getElementById("lessonContent")
+        .innerHTML = `
+            <h3>
+                Topic ${currentTopic + 1}:
+                ${topic[0]}
+            </h3>
+
+            <p>${topic[1]}</p>
+
+            <br>
+
+            <p>
+                <b>Course Progress:</b>
+                ${currentTopic + 1}
+                /
+                ${currentSkill.topics.length}
+            </p>
+        `;
+
+    const key =
+        currentSkill.name + "-" + currentTopic;
+
+    const button =
+        document.getElementById("completeBtn");
+
+    if (completed.includes(key)) {
+
+        button.innerText = "Completed ✓";
+
+    } else {
+
+        button.innerText = "Mark as Completed ✓";
+
+    }
+
+}
+
+
+/* COMPLETE LESSON */
+
+function completeLesson() {
+
+    const key =
+        currentSkill.name + "-" + currentTopic;
+
+    if (!completed.includes(key)) {
+
+        completed.push(key);
+
+        localStorage.setItem(
+            "skillriseCompleted",
+            JSON.stringify(completed)
+        );
+
+    }
+
+    updateProgress();
+
+    if (currentTopic <
+        currentSkill.topics.length - 1) {
+
+        currentTopic++;
+
+        showTopic();
+
+    } else {
+
+        document.getElementById("lessonContent")
+            .innerHTML += `
+                <h3>Course Completed! 🎉</h3>
+                <p>You have completed all topics.</p>
+            `;
+
+        document.getElementById("completeBtn")
+            .innerText = "Course Completed ✓";
+
+    }
+
+}
+
+
+/* PROGRESS */
+
+function updateProgress() {
+
+    const total = skills.reduce(
+        (sum, skill) => sum + skill.topics.length,
+        0
+    );
+
+    const percent =
+        Math.round((completed.length / total) * 100);
+
+    document.getElementById("progressText")
+        .innerText =
+        "Completed Lessons: " +
+        completed.length +
+        " / " + total +
+        " (" + percent + "%)";
+
+    document.getElementById("progressFill")
+        .style.width = percent + "%";
+
+}
+
+
+/* CLOSE LESSON */
+
+function closeLesson() {
+
+    document.getElementById("lessonModal")
+        .style.display = "none";
+
+}
+
+
+/* SCROLL */
+
+function scrollToSkills() {
+
+    document.getElementById("skills")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+/* START WEBSITE */
+
+displaySkills(skills);
+
+updateProgress();
+
+</script>
+<!-- ABOUT ME SECTION -->
+
+<section class="section" id="about">
+
+    <h2>About Me</h2>
+
+    <div class="profile-circle">
+    TS
+    </div>
+  
+    <h3>Hello, I'm Tiku 👋</h3>
+
+        <p>
+            I am a student and a digital skills learner.
+            I created SkillRise to help people learn
+            digital skills and explore new opportunities.
+        </p>
+
+        <p>
+            My goal is to learn, grow and help others
+            build their digital knowledge.
+        </p>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT ME SECTION -->
+
+<section class="section" id="contact">
+
+    <h2>Connect With Me</h2>
+
+    <div class="course-container">
+
+        <!-- INSTAGRAM -->
+
+        <div class="course-card">
+
+            <div class="course-icon">📸</div>
+
+            <h3>Instagram</h3>
+
+            <p>
+                Follow me for digital skills,
+                learning updates and new projects.
+            </p>
+
+            <a href="https://instagram.com/tikusaha_18"
+               target="_blank">
+
+                <button>Visit Instagram</button>
+
+            
+        </div>
+
+
+        <!-- WHATSAPP -->
+
+        <<!-- WHATSAPP -->
+<div class="course-card">
+
+    <div class="course-icon">💬</div>
+
+    <h3>WhatsApp</h3>
+
+    <p>
+        Have any questions? Connect with me on WhatsApp.
+    </p>
+
+    <a href="https://api.whatsapp.com/send?phone=917854831040"
+   target="_blank"
+   class="contact-button">
+   Contact Me
+    </a>
+
+</div>
+
+</section>
+</body>
+</html>
